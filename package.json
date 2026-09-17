@@ -2,8 +2,9 @@
   "name": "checkly-checker",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "ui/server.js",
   "scripts": {
+    "start": "node ui/server.js",
     "test": "checkly test",
     "deploy": "checkly deploy",
     "ui": "node ui/server.js",
