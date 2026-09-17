@@ -184,6 +184,7 @@ function readJson(file) {
 }
 
 function writeJson(file, data) {
+  fs.mkdirSync(path.dirname(file), { recursive: true })
   fs.writeFileSync(file, JSON.stringify(data, null, 2))
 }
 
