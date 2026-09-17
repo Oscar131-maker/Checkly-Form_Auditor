@@ -1,0 +1,13 @@
+/* Pequeños ajustes visuales para Checkly Checker UI */
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}

@@ -1,0 +1,22 @@
+node_modules/
+.env
+.checkly/
+*.log
+playwright-report/
+test-results/
+graph-token-cache.json
+email-verification-report.csv
+
+# UI temporal data and generated checks
+checkly-json-report.json
+ui/data/*.json
+__checks__/dynamic/
+
+# Manual debug/inspection artifacts (not needed in repo history)
+debug-*.txt
+debug-*.png
+verify-bypass*.txt
+inspection-screenshots/
+
+# Contains real, already-deployed per-site secrets (WPCode snippets), not a template.
+wpcode-snippets/

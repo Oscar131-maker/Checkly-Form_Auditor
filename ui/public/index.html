@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkly Checker UI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+  <div class="max-w-5xl mx-auto px-6 py-10">
+    <header class="mb-10 text-center relative">
+      <button
+        id="logout-btn"
+        type="button"
+        class="absolute right-0 top-0 text-sm font-medium text-slate-400 hover:text-rose-600 transition-colors"
+      >Cerrar sesión</button>
+      <h1 class="text-4xl font-extrabold text-indigo-700 mb-2">Checkly Checker UI</h1>
+      <p class="text-slate-500">Crea un proyecto, pega las URLs de formularios y valida su estado con Checkly.</p>
+    </header>
+
+    <section class="bg-white rounded-2xl shadow-lg p-6 mb-10 border border-slate-100">
+      <h2 class="text-xl font-semibold mb-4 flex items-center gap-2">
+        <span class="bg-indigo-100 text-indigo-700 rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold">1</span>
+        Nuevo proyecto
+      </h2>
+      <form id="project-form" class="space-y-4">
+        <div>
+          <label for="project-name" class="block text-sm font-medium text-slate-700 mb-1">Nombre del proyecto</label>
+          <input
+            id="project-name"
+            type="text"
+            placeholder="Ej: Asociación APPA"
+            class="w-full rounded-lg border-slate-300 border px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            required
+          />
+        </div>
+
+        <div class="border border-dashed border-indigo-200 bg-indigo-50/40 rounded-xl p-4">
+          <h3 class="text-sm font-semibold text-indigo-900 mb-1 flex items-center gap-1.5">
+            <span>🔍</span> Descubrir URLs con formulario automáticamente
+          </h3>
+          <p class="text-xs text-slate-500 mb-3">Indica el dominio del sitio y buscaremos su sitemap para detectar qué páginas tienen formularios.</p>
+          <div class="flex gap-2">
+            <input
+              id="discover-domain"
+              type="text"
+              placeholder="https://ejemplo.com"
+              class="flex-1 rounded-lg border-slate-300 border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+            <button
+              id="discover-start-btn"
+              type="button"
+              class="bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors whitespace-nowrap flex items-center gap-2"
+            >
+              Buscar formularios
+            </button>
+          </div>
+          <div id="discover-status" class="text-xs text-slate-500 mt-2"></div>
+          <div id="discover-results" class="mt-3 hidden">
+            <div class="flex items-center justify-between mb-2">
+              <label class="text-xs font-medium text-slate-600 flex items-center gap-1.5">
+                <input id="discover-select-all" type="checkbox" class="rounded border-slate-300" />
+                Seleccionar todas
+              </label>
+              <span id="discover-summary" class="text-xs text-slate-400"></span>
+            </div>
+            <ul id="discover-list" class="max-h-56 overflow-y-auto space-y-1 border border-slate-200 rounded-lg p-2 bg-white"></ul>
+            <button
+              id="discover-use-btn"
+              type="button"
+              class="mt-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors"
+            >Usar URLs seleccionadas</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="project-urls" class="block text-sm font-medium text-slate-700 mb-1">URLs de formularios</label>
+          <textarea
+            id="project-urls"
+            rows="6"
+            placeholder="https://asociacionappa.es/contacto/&#10;https://asociacionappa.es/otro-formulario/"
+            class="w-full rounded-lg border-slate-300 border px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono text-sm"
+            required
+          ></textarea>
+          <p class="text-xs text-slate-500 mt-1">Una URL por línea. Se agregará https:// si falta. También puedes usar el buscador automático de arriba.</p>
+        </div>
+        <button
+          type="submit"
+          class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-2.5 rounded-lg transition-colors flex items-center gap-2"
+        >
+          <span>Crear proyecto</span>
+        </button>
+      </form>
+    </section>
+
+    <section>
+      <h2 class="text-xl font-semibold mb-4">Proyectos</h2>
+      <div id="projects-list" class="space-y-4">
+        <p class="text-slate-400 text-center py-8">Aún no hay proyectos. Crea uno arriba.</p>
+      </div>
+    </section>
+  </div>
+
+  <div id="confirm-modal" class="hidden fixed inset-0 bg-slate-900/40 flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6">
+      <p id="confirm-modal-message" class="text-slate-700 mb-6"></p>
+      <div class="flex justify-end gap-3">
+        <button id="confirm-modal-cancel" type="button" class="px-4 py-2 rounded-lg text-slate-600 hover:bg-slate-100 font-medium transition-colors">Cancelar</button>
+        <button id="confirm-modal-accept" type="button" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-semibold transition-colors">Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

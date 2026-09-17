@@ -1,0 +1,36 @@
+{
+  "name": "checkly-checker",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "checkly test",
+    "deploy": "checkly deploy",
+    "ui": "node ui/server.js",
+    "status-report": "tsx scripts/status-report.ts",
+    "inspect-forms": "tsx scripts/inspect-forms.ts",
+    "inspect-submit": "tsx scripts/inspect-submit.ts",
+    "graph-login": "tsx scripts/graph-login.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@azure/msal-node": "^5.5.0",
+    "@playwright/test": "^1.62.1",
+    "@types/node": "^26.2.0",
+    "checkly": "latest",
+    "tsx": "^4.23.12",
+    "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "body-parser": "^2.3.0",
+    "cookie-session": "^2.1.0",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-rate-limit": "^7.4.1",
+    "helmet": "^8.0.0",
+    "uuid": "^14.0.1"
+  }
+}
