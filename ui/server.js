@@ -623,6 +623,30 @@ app.get('/api/discover/:jobId', (req, res) => {
   res.json(job)
 })
 
+// --- Always respond with JSON, never leak an HTML error page to fetch() ---
+// Without this, an unexpected condition (payload too large, malformed JSON
+// body, unhandled exception, unknown route under /api, etc.) falls through
+// to Express's default HTML error page. The frontend then tries to
+// `res.json()` that HTML and blows up with a confusing
+// "Unexpected token '<' ... is not valid JSON" alert instead of a clear
+// message.
+app.use('/api', (req, res) => {
+  res.status(404).json({ error: 'Ruta no encontrada' })
+})
+
+app.use((err, req, res, next) => {
+  console.error('Error no controlado:', err)
+  if (res.headersSent) return next(err)
+  const status = err.status || err.statusCode || 500
+  const message =
+    err.type === 'entity.too.large'
+      ? 'La solicitud es demasiado grande.'
+      : err.type === 'entity.parse.failed'
+        ? 'El cuerpo de la solicitud no es JSON válido.'
+        : 'Error interno del servidor.'
+  res.status(status).json({ error: message })
+})
+
 app.listen(PORT, () => {
   console.log(`Checkly Checker UI corriendo en http://localhost:${PORT}`)
 })

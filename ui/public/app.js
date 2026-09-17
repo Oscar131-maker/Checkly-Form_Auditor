@@ -12,6 +12,18 @@ window.fetch = async (...args) => {
   return res
 }
 
+// Safely parses a Response body as JSON, falling back to a generic message
+// instead of letting a raw "Unexpected token '<' ... is not valid JSON"
+// parser error leak out (e.g. if the server/proxy ever returns an HTML
+// error page instead of JSON).
+async function safeJson(res, fallbackMessage) {
+  try {
+    return await res.json()
+  } catch {
+    return { error: fallbackMessage }
+  }
+}
+
 const projectForm = document.getElementById('project-form')
 const projectsList = document.getElementById('projects-list')
 const projectNameInput = document.getElementById('project-name')
@@ -113,10 +125,10 @@ async function createProject(name, urls) {
     body: JSON.stringify({ name, urls }),
   })
   if (!res.ok) {
-    const err = await res.json()
+    const err = await safeJson(res, 'Error creando proyecto')
     throw new Error(err.error || 'Error creando proyecto')
   }
-  return res.json()
+  return safeJson(res, 'Error creando proyecto')
 }
 
 async function updateProjectUrls(id, urls) {
@@ -126,10 +138,10 @@ async function updateProjectUrls(id, urls) {
     body: JSON.stringify({ urls }),
   })
   if (!res.ok) {
-    const err = await res.json()
+    const err = await safeJson(res, 'Error actualizando las URLs del proyecto')
     throw new Error(err.error || 'Error actualizando las URLs del proyecto')
   }
-  return res.json()
+  return safeJson(res, 'Error actualizando las URLs del proyecto')
 }
 
 async function deleteProject(id) {
@@ -518,7 +530,7 @@ async function startDiscovery() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ domain }),
     })
-    const data = await res.json()
+    const data = await safeJson(res, 'No se pudo iniciar la búsqueda')
     if (!res.ok) throw new Error(data.error || 'No se pudo iniciar la búsqueda')
 
     discoveryPollTimer = setInterval(() => pollDiscoveryJob(data.jobId), 1500)
@@ -533,7 +545,7 @@ async function pollDiscoveryJob(jobId) {
   try {
     const res = await fetch(`${API}/api/discover/${jobId}`)
     if (!res.ok) throw new Error('No se pudo consultar el estado de la búsqueda')
-    const job = await res.json()
+    const job = await safeJson(res, 'No se pudo consultar el estado de la búsqueda')
 
     if (job.status === 'running') {
       discoverStatus.textContent = job.stage || 'Buscando...'
